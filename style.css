@@ -1,108 +1,319 @@
-body{
-    text-align: center;
-    height: 100%;
-    margin: 0;
-    background: url(images/background.gif) no-repeat center center fixed; 
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: COVER;
-    font-family: 'Trebuchet MS', sans-serif;
+:root {
+    --purple: #a45ee5;
+    --purple-dark: #6a35a0;
+    --green: #3fc257;
+    --green-dark: #237a36;
+    --card: #17151d;
+    --text: #c9c3d6;
 }
 
-.overlay {
-    position: absolute;
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #0c0a11;
+    color: var(--text);
+    font: 17px/1.55 'Varela Round', 'Trebuchet MS', sans-serif;
+}
+
+.background {
+    position: fixed;
     top: 0;
     left: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
-    background-color: rgba(27, 27, 27, 0.8);
-  }
-
-.fa-brands{
-    font-size: 30px;
-    padding: 1px;
-    color: #1b1b1b;
+    object-fit: cover;
+    transform: scale(1.1);
+    filter: brightness(0.6);
 }
 
-.fa-apple:hover{
-    color: purple;
-}
-
-.fa-spotify:hover{
-    color: purple;
-}
-.fa-youtube:hover{
-    color: green;
-}
-
-.fa-instagram:hover{
-    color: green;
-}
-
-.fa-x-twitter:hover{
-    color: purple;
-}
-
-.fa-envelope:hover{
-    color: green;
-}
-
-.fa-regular{
-    font-size: 30px;
-    padding: 1px;
-    padding-top: 15px;
-    color: #1b1b1b;
-}
-
-h2{
-    font-family: 'Silkscreen', cursive;
-    margin-bottom: -5px;
-    margin-top: -5px;
-    font-size: 15px;
- }
- 
-
-.wbackground{
-    height: 850x;
-    width: 400px;
-    background: whitesmoke;
-
-    border-radius: 25px;
-    padding: 20px;
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    -ms-transform:translate(-50%,-50%);
-    
-}
-
-h3{
-    color: #1b1b1b;
-    margin-bottom: 5px;
-    font-style: italic;
-}
-
-.albimg {
-    float:left;
-    border-radius: 25px;
-}
-
-.container {
+main {
+    min-height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-top: 10px;
+    padding: 28px 16px;
 }
 
-.txtalb {
-    padding-left: 20px;
-  }
+h1, h2 {
+    margin: 0;
+    color: #f6f3fb;
+    font-family: 'Silkscreen', monospace;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
 
-#rcorners2 {
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-top: 10px;
-    padding-bottom: 20px;
+h1 {
+    font-size: clamp(40px, 5vw, 56px);
+    line-height: 1;
+}
+
+h2 {
+    margin-bottom: 16px;
+    font-size: 26px;
+}
+
+
+/* Card */
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 940px;
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow: -18px 0 60px rgba(164, 94, 229, 0.2), 18px 0 60px rgba(63, 194, 87, 0.16);
+}
+
+/* Gradient outline. The mask cuts out the middle so only the 3px edge shows. */
+.card::before,
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.card::before {
+    background: linear-gradient(90deg, var(--purple), var(--green));
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Darker copy of the outline that follows the mouse */
+.card::after {
+    background: linear-gradient(90deg, #45196d, #124d24);
+    mask: radial-gradient(220px at var(--x, 0) var(--y, 0), #000 25%, transparent) intersect,
+          linear-gradient(#000 0 0) content-box exclude,
+          linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.card.hover::after {
+    opacity: 1;
+}
+
+.cover {
+    min-height: 430px;
+    margin: 14px 0 14px 14px;
+    border-radius: 12px;
+    background: url(images/cover.jpg) 44% 0 / auto 128% no-repeat;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 44px 40px 36px;
+}
+
+.info p {
+    margin: 16px 0 26px;
+}
+
+.links {
+    display: flex;
+    gap: 24px;
+    margin-top: 4px;
+    font-size: 15px;
+}
+
+.links a,
+.links button {
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.links a:hover,
+.links button:hover {
+    color: #fff;
+}
+
+
+/* Buttons */
+
+.button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 58px;
+    margin-bottom: 18px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 18px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.09s, box-shadow 0.09s, filter 0.2s;
+}
+
+.button svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.purple {
+    background: var(--purple);
+    color: #120a1a;
+    box-shadow: 0 6px 0 var(--purple-dark);
+}
+
+.green {
+    background: var(--green);
+    color: #07180b;
+    box-shadow: 0 6px 0 var(--green-dark);
+}
+
+.button:hover {
+    filter: brightness(1.1);
+}
+
+.button:active,
+.button.pressed {
+    transform: translateY(6px);
+    box-shadow: none;
+    filter: brightness(0.9);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+
+/* Contact form */
+
+dialog {
+    width: calc(100% - 32px);
+    max-width: 480px;
+    max-height: calc(100% - 32px);
+    padding: 28px;
+    border: 3px solid transparent;
+    border-radius: 24px;
+    background: linear-gradient(var(--card), var(--card)) padding-box,
+                linear-gradient(90deg, var(--purple), var(--green)) border-box;
+    color: var(--text);
+}
+
+dialog::backdrop {
+    background: rgba(8, 6, 12, 0.72);
+}
+
+.close {
+    float: right;
+    width: 44px;
+    height: 44px;
+    margin: -8px -10px 0 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #fff;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid #4a4458;
+    border-radius: 10px;
+    background: #0f0d14;
+    color: inherit;
+    font: inherit;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: 0;
+    border-color: var(--purple);
+}
+
+input.invalid,
+textarea.invalid {
+    border-color: #ff7b7b;
+}
+
+.error {
+    min-height: 24px;
+    margin: 3px 0 7px;
+    color: #ff9c9c;
+    font-size: 14px;
+}
+
+.honey {
+    position: absolute;
+    left: -999px;
+    width: auto;
+}
+
+form .button {
+    width: 100%;
+    justify-content: center;
+}
+
+#status {
+    margin: 0;
+    font-size: 15px;
+}
+
+
+@media (max-width: 680px) {
+    .card {
+        grid-template-columns: 1fr;
+    }
+
+    .cover {
+        min-height: 0;
+        margin: 12px 12px 0;
+        aspect-ratio: 1.42;
+        background-position: 44% 5%;
+        background-size: 148% auto;
+    }
+
+    .info {
+        padding: 26px 24px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }

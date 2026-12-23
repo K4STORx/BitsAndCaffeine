@@ -3,53 +3,67 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://kit.fontawesome.com/e9dfc94748.js" crossorigin="anonymous"></script>
+    <title>Bits and Caffeine</title>
+    <meta name="description" content="A group of friends on too much caffeine who enjoy playing games together. Funny montages on YouTube, reels on Instagram.">
+    <meta property="og:title" content="Bits and Caffeine">
+    <meta property="og:description" content="A group of friends on too much caffeine who enjoy playing games together.">
+    <link rel="icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Varela+Round&display=swap" rel="stylesheet">
-    <title>Bits 'n Caffeine</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <div class="overlay"></div>
-    <div class="wbackground">
-        <br />
-        <img src="images/logo.png" style="height: 175px; width: auto; opacity: 1;"/>
-        <div>
-            <div class="textl">
-                <h2>/// Official BnC Podcasts ///</h2>
-            </div>
+    <video class="background" src="images/room.mp4" poster="images/room.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+
+    <main>
+      <div class="card">
+        <div class="cover" role="img" aria-label="Pixel art desk with an old monitor showing the Bits 'n Caffeine logo"></div>
+
+        <div class="info">
+          <h1>Bits and<br>Caffeine</h1>
+          <p>We're a group of friends on too much caffeine who enjoy playing games together. Funny montages go up on YouTube, with reels on Instagram.</p>
+
+          <a class="button purple" href="https://www.youtube.com/@BitsandCaffeine" target="_blank" rel="noopener">
+            <svg viewBox="0 0 13 13" aria-hidden="true"><path d="M3 1h2v1h2v1h1v1h2v1h1v3h-1v1H8v1H7v1H5v1H3z"/></svg>
+            Watch on YouTube
+          </a>
+          <a class="button green" href="https://www.instagram.com/bitsandcaffeine/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 13 13" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h7v1h1v11h-1v1H3v-1H2V1h1zM4 2v8h5V2zM6 11v1h1v-1z"/></svg>
+            Reels on Instagram
+          </a>
+
+          <div class="links">
+            <a href="https://twitter.com/BitsandCaffeine" target="_blank" rel="noopener">X / Twitter</a>
+            <button type="button" id="open-contact">Contact Us</button>
+          </div>
         </div>
-        <div class="container" style="text-align: left;" id="rcorners2">
-            <img src="images/BNCS_COVER.png" style="height: 150px; width: auto;" class="albimg">
-            <div class="txtalb">
-                <p style="font-weight: bold;">Bits and Caffeine</p>
-                <p style="font-size: 13px;">We take a look at different video games or tech stories that we think are interesting. If you want to find a new game to try or just learn something new about the tech world, you’re in the right place.</p>
-                    <a href="https://podcasts.apple.com/us/podcast/bits-and-caffeine/id1705570216" target="_blank"><i class="fa-brands fa-apple"></i></a>
-                    <a href="https://www.youtube.com/@BitsandCaffeine" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="https://open.spotify.com/show/2Xjqo3QhN13PtxcwTYqwC9" target="_blank"><i class="fa-brands fa-spotify"></i></a>
-            </div>
-        </div>
-        <div class="container" style="text-align: left;"  id="rcorners2">
-            <img src="images/TFS_BNC.png" style="height: 150px; width: auto;" class="albimg">
-            <div class="txtalb">
-                <p style="font-weight: bold;">The Fractured Samoria</p>
-                <p style="font-size: 13px;">Somiora thrived until Tairmuth, an ancient red dragon, rose and formed a cult to summon Tiamat. Heroes stopped him, shattering Gensay Mountain. Now, scarred races rebuild while unseen forces stir. Adventurers chase meaning, treasure, and fame in a restless world.</p>
-                 <!--   <a href="https://podcasts.apple.com/us/podcast/bits-and-caffeine/id1705570216" target="_blank"><i class="fa-brands fa-apple"></i></a>
-                    <a href="https://www.youtube.com/@BitsandCaffeine" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="https://open.spotify.com/show/2Xjqo3QhN13PtxcwTYqwC9" target="_blank"><i class="fa-brands fa-spotify"></i></a> -->
-                    <p style="font-weight: bolder;">[Coming Soon]</p>
-            </div>
-        </div>
-        <div>
-            <div class="textl">
-                <h2>/// Reach out + follow ///</h2>
-            </div>
-            <a href="https://www.instagram.com/bitsandcaffeine/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://twitter.com/BitsandCaffeine" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="mailto:bitsandcaffeinebuisness@gmail.com" target="_blank"><i class="fa-regular fa-envelope"></i></a>
-        </div>
-    </div>
+      </div>
+    </main>
+
+    <dialog id="contact" aria-labelledby="contact-title">
+      <button type="button" class="close" id="close-contact" aria-label="Close">&times;</button>
+      <h2 id="contact-title">Contact Us</h2>
+
+      <form id="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error" autofocus>
+        <div class="error" id="name-error" aria-live="polite"></div>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="254" aria-describedby="email-error">
+        <div class="error" id="email-error" aria-live="polite"></div>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" maxlength="1500" aria-describedby="message-error"></textarea>
+        <div class="error" id="message-error" aria-live="polite"></div>
+
+        <input type="text" class="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="button purple">Send message</button>
+        <p id="status" role="status"></p>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
   </body>
 </html>
