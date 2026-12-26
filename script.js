@@ -29,6 +29,24 @@ if (matchMedia('(hover: hover)').matches) {
 }
 
 
+// Sky and Alex jump and smile when clicked
+const characters = document.querySelectorAll('.character');
+
+characters.forEach((character) => {
+    let timer;
+
+    character.addEventListener('click', () => {
+        clearTimeout(timer);
+        character.classList.remove('happy');
+        character.offsetWidth; // restarts the jump if they get clicked again
+        character.classList.add('happy');
+        timer = setTimeout(() => character.classList.remove('happy'), 1200);
+    });
+
+    character.addEventListener('mouseleave', () => character.classList.remove('happy'));
+});
+
+
 // Quick taps are too short for :active to show, so hold the pressed look for a moment
 document.querySelectorAll('.button').forEach((button) => {
     let timer;
