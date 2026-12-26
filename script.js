@@ -5,8 +5,9 @@ const contact = document.getElementById('contact');
 const form = document.getElementById('contact-form');
 const status = document.getElementById('status');
 const fields = [form.elements.name, form.elements.email, form.elements.message];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (reducedMotion) {
     const video = document.querySelector('.background');
     video.autoplay = false;
     video.pause();
@@ -59,6 +60,36 @@ document.querySelectorAll('.button').forEach((button) => {
 
     button.addEventListener('pointerdown', press);
     button.addEventListener('click', press);
+});
+
+
+// Pixels fly out from wherever you click
+document.addEventListener('click', (e) => {
+    if (reducedMotion || e.detail === 0) return; // detail is 0 for keyboard clicks
+
+    for (let i = 0; i < 8; i++) {
+        const angle = i * Math.PI / 4;
+        const pixel = document.createElement('div');
+
+        pixel.className = 'pixel';
+        pixel.style.left = e.clientX + 'px';
+        pixel.style.top = e.clientY + 'px';
+        pixel.style.background = i % 2 ? 'var(--green)' : 'var(--purple)';
+        pixel.style.setProperty('--dx', Math.cos(angle) * 28 + 'px');
+        pixel.style.setProperty('--dy', Math.sin(angle) * 28 + 'px');
+        pixel.addEventListener('animationend', () => pixel.remove());
+
+        // The contact form sits above the whole page, so the pixels have to go inside it
+        (contact.open ? contact : document.body).append(pixel);
+    }
+});
+
+
+// No Discord server yet
+const discord = document.getElementById('discord');
+
+discord.addEventListener('click', () => {
+    discord.querySelector('span').textContent = 'Discord coming soon!';
 });
 
 
