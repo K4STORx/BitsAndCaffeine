@@ -7,7 +7,7 @@
     --blue-dark: #3a44b3;
     --card: #17151d;
     --text: #c9c3d6;
-    --character: clamp(120px, 22vh, 170px);
+    --character: clamp(110px, calc(50vh - 256px), 170px);
 }
 
 * {
@@ -44,15 +44,27 @@ a, button {
     height: 100%;
     object-fit: cover;
     transform: scale(1.1);
-    filter: brightness(0.6);
+    filter: brightness(0.4);
 }
 
+/* Equal space above and below the card, but always enough on top for Sky and Alex */
 main {
     min-height: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: calc(var(--character) + 16px) 16px 20px;
+    padding: 0 16px;
+}
+
+main::before,
+main::after {
+    content: '';
+    flex: 1;
+    min-height: 20px;
+}
+
+main::before {
+    min-height: calc(var(--character) * 0.95);
 }
 
 h1, h2 {
@@ -410,10 +422,6 @@ form .button {
 @media (max-width: 680px) {
     :root {
         --character: 124px;
-    }
-
-    main {
-        padding-top: var(--character);
     }
 
     .card {
