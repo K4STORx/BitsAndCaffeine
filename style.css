@@ -159,7 +159,7 @@ h2 {
 .card {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr 1.12fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
     border: 3px solid transparent;
     border-radius: 24px;
     background: linear-gradient(var(--card), var(--card)) padding-box,
@@ -417,13 +417,13 @@ form .button {
     }
 
     .card {
-        grid-template-columns: 1fr;
+        display: block;
     }
 
     .cover {
+        height: 46vw;
         min-height: 0;
         margin: 9px 9px 0;
-        aspect-ratio: 1.9;
         background-position: 44% 26%;
         background-size: 125% auto;
     }
